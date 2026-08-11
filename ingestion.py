@@ -37,8 +37,6 @@ def load_doc(doc_path):
     
 
 def main():
-    print("Main Function")
-
     l_doc = load_doc(doc_path)
 
     # RAG STEPS
