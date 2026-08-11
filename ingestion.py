@@ -26,7 +26,7 @@ def load_doc(doc_path):
     if len(docs) == 0:
         raise FileNotFoundError(f"No files found in {doc_path}.")
 
-    for i, doc in enumerate(docs[0:2]):
+    for i, doc in enumerate(docs[0:4]):
         print(f"\nDocument {i+1}:")
         print(f" Source: {doc.metadata['source']}")
         print(f" Contenet length: {len(doc.page_content)} chaaracters")
