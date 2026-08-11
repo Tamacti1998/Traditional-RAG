@@ -21,7 +21,7 @@ def load_doc(doc_path):
         loader_cls = TextLoader
     )
 
-    docs = loader.load()
+    docs = loader.load() # docs is a list of all the files
 
     if len(docs) == 0:
         raise FileNotFoundError(f"No files found in {doc_path}.")
@@ -34,7 +34,31 @@ def load_doc(doc_path):
         print(f" metadata: {doc.metadata}")
     return docs
 
+
+def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
+    text_split = CharacterTextSplitter(
+        chunk_size = chunk_size,
+        chunk_overlap = chunk_overlap
+    )
+
+    chunks = text_split.split_documents(docs) # chunks is a list of all the split documents
+
+    if chunks:
+        for i, c in enumerate(chunks[:5]):
+            print(f"\n---- Chunk {i+1}----")
+            print(f" Source: {c.metadata['source']}")
+            print(f" Contenet length: {len(c.page_content)} chaaracters")
+            print(f" Content")
+            print(c.page_content)
+            print("-" * 50)
+
+        if len(chunks) > 5:
+            print(f"\n... and {len(chunks) - 5} more chunks.")
+    return chunks
     
+
+
+
 
 def main():
     l_doc = load_doc(doc_path)
