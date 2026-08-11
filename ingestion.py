@@ -64,8 +64,10 @@ def main():
     # Naive RAG STEPS
     # 1. Load Doc
     l_doc = load_doc(doc_path)
-    # 2. Chunck
+
+    # 2. Chunk
     split = chunk_docs(l_doc)
+
     # 3. Embedding and Storing in Vector DB
 
 if __name__ == "__main__":
