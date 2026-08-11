@@ -46,6 +46,9 @@ def main():
     # 2. Chunck
     # 3. Embedding and Storing in Vector DB
 
+if __name__ == "__main__":
+    main()
+
 
 
 
