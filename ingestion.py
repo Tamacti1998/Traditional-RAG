@@ -4,8 +4,48 @@ from langchain_text_splitters import CharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 from dotenv import load_dotenv
+from config import doc_path
 
 load_dotenv()
+
+
+def load_doc(doc_path):
+    # check if file exists
+    if not os.path.exists(doc_path):
+        raise FileNotFoundError(f"The directory {doc_path} does not exist.")
+
+    # load the docs
+    loader = DirectoryLoader(
+        path = doc_path,
+        glob = "*.txt",
+        loader_cls = TextLoader
+    )
+
+    docs = loader.load()
+
+    if len(docs) == 0:
+        raise FileNotFoundError(f"No files found in {doc_path}.")
+
+    for i, doc in enumerate(docs[0:2]):
+        print(f"\nDocument {i+1}:")
+        print(f" Source: {doc.metadata['source']}")
+        print(f" Contenet length: {len(doc.page_content)} chaaracters")
+        print(f" Content preview: doc {doc.page_content[:100]}..")
+        print(f" metadata: {doc.metadata}")
+    return docs
+
+    
+
+def main():
+    print("Main Function")
+
+    l_doc = load_doc(doc_path)
+
+    # RAG STEPS
+    # 1. Load Doc
+    # 2. Chunck
+    # 3. Embedding and Storing in Vector DB
+
 
 
 

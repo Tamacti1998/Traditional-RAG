@@ -1,1 +1,1 @@
-files_path = "./data"
+doc_path = "./documents"
