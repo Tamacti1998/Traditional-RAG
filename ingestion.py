@@ -56,13 +56,13 @@ def chunk_docs(docs, chunk_size=800, chunk_overlap=100):
             print(f"\n... and {len(chunks) - 5} more chunks.")
     return chunks
 
-def embed_n_store(chunks, dir = "db/chroma_db"):
+def embed_n_store(chunks, p_dir = "db/chroma_db"):
     embedding_model = OpenAIEmbeddings(model = "text-embedding-3-small")
 
     vector_db = Chroma.from_documents(
         doc = chunks,
         embedding = embedding_model,
-        persist_directory = dir,
+        persist_directory = p_dir,
         metadata = {"hnsw:space" : "cosine"}
     )
     return vector_db
