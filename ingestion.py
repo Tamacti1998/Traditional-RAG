@@ -35,7 +35,7 @@ def load_doc(doc_path):
     return docs
 
 
-def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
+def chunk_docs(docs, chunk_size=800, chunk_overlap=100):
     text_split = CharacterTextSplitter(
         chunk_size = chunk_size,
         chunk_overlap = chunk_overlap
@@ -55,11 +55,8 @@ def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
         if len(chunks) > 5:
             print(f"\n... and {len(chunks) - 5} more chunks.")
     return chunks
+
     
-
-
-
-
 def main():
     # Naive RAG STEPS
     # 1. Load Doc
