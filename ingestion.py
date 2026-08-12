@@ -56,7 +56,17 @@ def chunk_docs(docs, chunk_size=800, chunk_overlap=100):
             print(f"\n... and {len(chunks) - 5} more chunks.")
     return chunks
 
-    
+def embed_n_store(chunks, dir = "db/chroma_db"):
+    embedding_model = OpenAIEmbeddings(model = "text-embedding-3-small")
+
+    vector_db = Chroma.from_documents(
+        doc = chunks,
+        embedding = embedding_model,
+        persist_directory = dir,
+        metadata = {"hnsw:space" : "cosine"}
+    )
+    return vector_db
+
 def main():
     # Naive RAG STEPS
     # 1. Load Doc
@@ -66,6 +76,7 @@ def main():
     split = chunk_docs(l_doc)
 
     # 3. Embedding and Storing in Vector DB
+    embed_store_ = embed_n_store(split)
 
 if __name__ == "__main__":
     main()
