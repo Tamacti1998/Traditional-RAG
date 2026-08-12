@@ -69,6 +69,7 @@ def embed_n_store(chunks, p_dir = "db/chroma_db"):
 
 def main():
     # Naive RAG STEPS
+    
     # 1. Load Doc
     l_doc = load_doc(doc_path)
 
