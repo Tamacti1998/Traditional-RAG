@@ -8,7 +8,7 @@ from config import doc_path
 
 load_dotenv()
 
-
+# Ingestion Approach
 def load_doc(doc_path):
     # check if file exists
     if not os.path.exists(doc_path):
