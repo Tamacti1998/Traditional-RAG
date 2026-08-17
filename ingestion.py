@@ -63,7 +63,7 @@ def embed_n_store(chunks, p_dir = "db/chroma_db"):
         doc = chunks,
         embedding = embedding_model,
         persist_directory = p_dir,
-        metadata = {"hnsw:space" : "cosine"}
+        query_distance = {"hnsw:space" : "cosine"}
     )
     return vector_db
 
