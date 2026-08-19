@@ -14,3 +14,6 @@ db = Chroma(
     persist_directory = p_dir,
     query_distance = {"hnsw:space" : "cosine"}
 )
+
+retriever = db.as_retriever(search_kwargs = {"N_Results" : 3})
+
