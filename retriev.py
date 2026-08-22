@@ -1,4 +1,4 @@
-from langchain_openai import OpenAIEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from dotenv import load_dotenv
 
@@ -6,14 +6,16 @@ load_dotenv
 
 p_dir = "db/chroma_db"
 
-embedding_model = OpenAIEmbeddings(model = "text-embedding-3-small")
+model_name = "sentence-transformers/all-MiniLM-L6-v2"
+
+embedding_model = HuggingFaceEmbeddings(model_name=model_name)
 
 
 db = Chroma(
-    embedding_function = embedding_model,
+    embedding = embedding_model,
     persist_directory = p_dir,
-    query_distance = {"hnsw:space" : "cosine"}
+    collection_metadata = {"hnsw:space" : "cosine"}
 )
 
-retriever = db.as_retriever(search_kwargs = {"N_Results" : 3})
+retriever = db.as_retriever(search = {"N_Results" : 3})
 

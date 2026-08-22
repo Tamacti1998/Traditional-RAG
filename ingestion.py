@@ -60,7 +60,7 @@ def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
 def embed_n_store(chunks, p_dir = "db/chroma_db"):
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 
-    embedding_model =   HuggingFaceEmbeddings(model_name=model_name)
+    embedding_model = HuggingFaceEmbeddings(model_name=model_name)
 
     vector_db = Chroma.from_documents(
         documents = chunks,
@@ -68,6 +68,7 @@ def embed_n_store(chunks, p_dir = "db/chroma_db"):
         persist_directory = p_dir,
         collection_metadata = {"hnsw:space" : "cosine"}
     )
+
 
     print("----Finished creating vector DB----")
 
