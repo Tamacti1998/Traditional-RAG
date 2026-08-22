@@ -35,7 +35,7 @@ def load_doc(doc_path):
     return docs
 
 
-def chunk_docs(docs, chunk_size=800, chunk_overlap=100):
+def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
     text_split = CharacterTextSplitter(
         chunk_size = chunk_size,
         chunk_overlap = chunk_overlap
