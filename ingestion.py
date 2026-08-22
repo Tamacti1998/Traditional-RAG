@@ -26,7 +26,7 @@ def load_doc(doc_path):
     # if len(docs) == 0:
     #     raise FileNotFoundError(f"No files found in {doc_path}.")
 
-    # for i, doc in enumerate(docs[0:4]):
+    # for i, doc in enumerate(docs[0:3]):
     #     print(f"\nDocument {i+1}:")
     #     print(f" Source: {doc.metadata['source']}")
     #     print(f" Contenet length: {len(doc.page_content)} chaaracters")
@@ -44,7 +44,7 @@ def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
     chunks = text_split.split_documents(docs) # chunks is a list of all the split documents
 
     # if chunks:
-    #     for i, c in enumerate(chunks[:5]):
+    #     for i, c in enumerate(chunks[:3]):
     #         print(f"\n---- Chunk {i+1}----")
     #         print(f" Source: {c.metadata['source']}")
     #         print(f" Contenet length: {len(c.page_content)} chaaracters")
