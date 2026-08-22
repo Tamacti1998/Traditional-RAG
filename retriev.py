@@ -12,10 +12,28 @@ embedding_model = HuggingFaceEmbeddings(model_name=model_name)
 
 
 db = Chroma(
-    embedding = embedding_model,
+    embedding_function = embedding_model,
     persist_directory = p_dir,
     collection_metadata = {"hnsw:space" : "cosine"}
 )
 
 retriever = db.as_retriever(search = {"N_Results" : 3})
 
+#retriever = db.as_retriever(
+#   search_type = "similarity",
+#   search_kwargs = {
+#       "k" : 3
+#       score_threshold" : 0.3
+#   } 
+# )
+
+query = "What is Organic Chemistry?"
+
+results = retriever.invoke(query)
+
+print(f"User query: {query}")
+
+print("-----Context------")
+
+for i, doc in enumerate(results, 1):
+    print(f"Document {i}: \n{doc.page_content}\n")
