@@ -19,15 +19,15 @@ db = Chroma(
 
 retriever = db.as_retriever(search = {"N_Results" : 3})
 
-#retriever = db.as_retriever(
-#   search_type = "similarity",
-#   search_kwargs = {
-#       "k" : 3
-#       score_threshold" : 0.3
-#   } 
+# retriever = db.as_retriever(
+#     search_type = "similarity",
+#     search_kwargs = {
+#       "k" : 3,
+#       "score_threshold" : 0.3
+#     } 
 # )
 
-query = "What is Organic Chemistry?"
+query = "How do student feel about Organic Chemistry class?"
 
 results = retriever.invoke(query)
 
