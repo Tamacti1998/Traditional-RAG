@@ -1,6 +1,10 @@
-from langchain_openai import ChatOpenAI
+import os
+from dotenv import load_dotenv
+from langchain_groq import Chat, ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
 from retriev import query, results
+
+load_dotenv()
 
 # Combine the query and the retrieved documents into a single input for the model
 combined_input = f"""
@@ -17,7 +21,10 @@ If the answer is not present in the documents, respond with "I don't know."
 """
 
 # Create a ChatOpenAI model
-model = ChatOpenAI(model_name="gpt-4o")
+model = ChatGroq(
+    model_name="llama-3.3-70b-versatile",
+    api_key = os.getenv("LLM_API_KEY")
+)
 
 messages = [
     SystemMessage(content = "You are a helpful assistant."),
