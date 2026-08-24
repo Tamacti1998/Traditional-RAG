@@ -8,7 +8,9 @@ combined_input = f"""
 Based on the following documents, answer the question: {query}
 
 Documents:
-{chr(10).join([doc.page_content for doc in results])}
+{
+    "\n".join([doc.page_content for doc in results])
+}
 
 Provide a deatiled and clear answer using the information from the documents. 
 If the answer is not present in the documents, respond with "I don't know."
