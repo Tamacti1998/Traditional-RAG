@@ -5,7 +5,6 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from retriev import query, results
 
 load_dotenv()
-
 # Combine the query and the retrieved documents into a single input for the model
 combined_input = f"""
 
@@ -20,9 +19,9 @@ Provide a deatiled and clear answer using the information from the documents.
 If the answer is not present in the documents, respond with "I don't know."
 """
 
-# Create a ChatOpenAI model
+# Create an LLM model
 model = ChatGroq(
-    model_name="openai/gpt-oss-120b",
+    model_name = "openai/gpt-oss-120b",
     api_key = os.getenv("LLM_API_KEY")
 )
 
