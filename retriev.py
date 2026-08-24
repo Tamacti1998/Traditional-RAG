@@ -4,6 +4,8 @@ from dotenv import load_dotenv
 
 load_dotenv
 
+
+# Retrieve and print results from the vector database
 p_dir = "db/chroma_db"
 
 model_name = "sentence-transformers/all-MiniLM-L6-v2"

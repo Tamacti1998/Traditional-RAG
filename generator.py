@@ -1,0 +1,31 @@
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import SystemMessage, HumanMessage
+from retriev import query, results
+
+# Combine the query and the retrieved documents into a single input for the model
+combined_input = f"""
+
+Based on the following documents, answer the question: {query}
+
+Documents:
+{chr(10).join([doc.page_content for doc in results])}
+
+Provide a deatiled and clear answer using the information from the documents. 
+If the answer is not present in the documents, respond with "I don't know."
+"""
+
+# Create a ChatOpenAI model
+model = ChatOpenAI(model_name="gpt-4o")
+
+messages = [
+    SystemMessage(content = "You are a helpful assistant."),
+    HumanMessage(content = combined_input)
+]
+
+
+generated_response = model.invoke(messages)
+
+print("-----Generated Response------")
+
+print("Content only:")
+print(generated_response.content)
