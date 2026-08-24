@@ -22,7 +22,7 @@ If the answer is not present in the documents, respond with "I don't know."
 
 # Create a ChatOpenAI model
 model = ChatGroq(
-    model_name="llama-3.3-70b-versatile",
+    model_name="openai/gpt-oss-120b",
     api_key = os.getenv("LLM_API_KEY")
 )
 
