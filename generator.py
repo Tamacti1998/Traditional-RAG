@@ -5,6 +5,7 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from retriev import query, results
 
 load_dotenv()
+
 # Combine the query and the retrieved documents into a single input for the model
 combined_input = f"""
 
@@ -24,6 +25,7 @@ model = ChatGroq(
     model_name = "openai/gpt-oss-120b",
     api_key = os.getenv("LLM_API_KEY")
 )
+
 
 messages = [
     SystemMessage(content = "You are a helpful assistant."),
