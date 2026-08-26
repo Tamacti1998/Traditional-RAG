@@ -1,3 +1,4 @@
+import os
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
@@ -15,7 +16,8 @@ db = Chroma(
 )
 
 model = ChatGroq(
-    model_name = "openai/gpt-oss-120b"
+    model_name = "openai/gpt-oss-120b",
+    api_key = os.getenv("LLM_API_KEY")
 )
 
 # This where chat history is stored between the user and the AI
