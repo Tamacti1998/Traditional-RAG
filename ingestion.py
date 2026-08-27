@@ -23,8 +23,8 @@ def load_doc(doc_path):
 
     docs = loader.load() # docs is a list of all the files
 
-    # if len(docs) == 0:
-    #     raise FileNotFoundError(f"No files found in {doc_path}.")
+    if len(docs) == 0:
+        raise FileNotFoundError(f"No files found in {doc_path}.")
 
     # for i, doc in enumerate(docs[0:3]):
     #     print(f"\nDocument {i+1}:")
