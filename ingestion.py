@@ -37,6 +37,7 @@ def load_doc(doc_path):
 # Chuncking the docs into smaller pieces
 def chunk_docs(docs, chunk_size=300, chunk_overlap=50):
     text_split = RecursiveCharacterTextSplitter(
+        separators = ["\n\n", "\n", ". "," ", ""],
         chunk_size = chunk_size,
         chunk_overlap = chunk_overlap
     )
