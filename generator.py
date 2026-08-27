@@ -16,7 +16,7 @@ model = ChatGroq(
 def generate_response(query):
     """Retrieve context and generate a grounded answer for a question."""
     results = retrieve(query)
-    context = "\n\n".join(doc.page_content for doc in results)
+    context = "\n".join(doc.page_content for doc in results)
     combined_input = f"""
     Based on the following documents, answer the question: {query}
 
