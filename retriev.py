@@ -29,7 +29,7 @@ retriever = db.as_retriever(search = {"N_Results" : 3})
 #     } 
 # )
 
-query = "What is spanish?"
+query = "how is organic chemistry like?"
 
 results = retriever.invoke(query)
 
