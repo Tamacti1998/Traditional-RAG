@@ -8,7 +8,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 p_dir = "db/chroma_db"
-embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+embedding_model = HuggingFaceEmbeddings(
+    model_name = "sentence-transformers/all-MiniLM-L6-v2"
+)
 
 db = Chroma(
     embedding_function = embedding_model,
@@ -56,10 +58,11 @@ def chat_with_ai(user_input):
         print(f"Document {i} {preview}....")
 
     # STEP 3: Create final prompt
-    combined_input = f"""Based on the following documents, answer the question: {search_query}
-
-    Documents:
+    combined_input = f"""
     
+    Based on the following documents, answer the question: {search_query}
+
+    Documents:  
     {
         "\n".join([doc.page_content for doc in docs])
     }
