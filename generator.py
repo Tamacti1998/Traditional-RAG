@@ -18,14 +18,14 @@ def generate_response(query):
     results = retrieve(query)
     context = "\n\n".join(doc.page_content for doc in results)
     combined_input = f"""
-Based on the following documents, answer the question: {query}
+    Based on the following documents, answer the question: {query}
 
-Documents:
-{context}
+    Documents:
+    {context}
 
-Provide a detailed and clear answer using the information from the documents.
-If the answer is not present in the documents, respond with "I don't know."
-"""
+    Provide a detailed and clear answer using the information from the documents.
+    If the answer is not present in the documents, respond with "I don't know."
+    """
 
     messages = [
         SystemMessage(content="You are a helpful assistant. Answer only from the provided documents."),
