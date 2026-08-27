@@ -2,23 +2,9 @@ import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
-from retriev import query, results
+from retriev import retrieve
 
 load_dotenv()
-
-# Combine the query and the retrieved documents into a single input for the model
-combined_input = f"""
-
-Based on the following documents, answer the question: {query}
-
-Documents:
-{
-    "\n".join([doc.page_content for doc in results])
-}
-
-Provide a deatiled and clear answer using the information from the documents. 
-If the answer is not present in the documents, respond with "I don't know."
-"""
 
 # Create an LLM model
 model = ChatGroq(
@@ -27,15 +13,29 @@ model = ChatGroq(
 )
 
 
-messages = [
-    SystemMessage(content = "You are a helpful assistant."),
-    HumanMessage(content = combined_input)
-]
+def generate_response(query):
+    """Retrieve context and generate a grounded answer for a question."""
+    results = retrieve(query)
+    context = "\n\n".join(doc.page_content for doc in results)
+    combined_input = f"""
+Based on the following documents, answer the question: {query}
 
+Documents:
+{context}
 
-generated_response = model.invoke(messages)
+Provide a detailed and clear answer using the information from the documents.
+If the answer is not present in the documents, respond with "I don't know."
+"""
 
-print("-----Generated Response------")
+    messages = [
+        SystemMessage(content="You are a helpful assistant. Answer only from the provided documents."),
+        HumanMessage(content=combined_input),
+    ]
 
-print("Content only:")
-print(generated_response.content)
+    return model.invoke(messages).content
+
+if __name__ == "__main__":
+    question = input("Ask a chemistry question: ").strip()
+    if question:
+        print("-----Generated Response------")
+        print(generate_response(question))

@@ -2,7 +2,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from dotenv import load_dotenv
 
-load_dotenv
+load_dotenv()
 
 
 # Retrieve and print results from the vector database
@@ -19,7 +19,10 @@ db = Chroma(
     collection_metadata = {"hnsw:space" : "cosine"}
 )
 
-retriever = db.as_retriever(search = {"N_Results" : 3})
+retriever = db.as_retriever(
+    search_type="similarity",
+    search_kwargs={"k": 3},
+)
 
 # retriever = db.as_retriever(
 #     search_type = "similarity",
@@ -29,13 +32,17 @@ retriever = db.as_retriever(search = {"N_Results" : 3})
 #     } 
 # )
 
-query = "how is organic chemistry like?"
+def retrieve(query):
+    """Return the most relevant documents for a user question."""
+    return retriever.invoke(query)
 
-results = retriever.invoke(query)
 
-print(f"User query: {query}")
+if __name__ == "__main__":
+    query = "What is organic chemistry?"
+    results = retrieve(query)
 
-print("-----Context------")
+    print(f"User query: {query}")
+    print("-----Context------")
 
-for i, doc in enumerate(results, 1):
-    print(f"Document {i}: \n{doc.page_content}\n")
+    for i, doc in enumerate(results, 1):
+        print(f"Document {i}: \n{doc.page_content}\n")
