@@ -52,10 +52,10 @@ def chat_with_ai(user_input):
 
     print(f"Found {len(docs)} relevant documents.")
 
-    for i, doc in enumerate(docs, 1):
-        lines = doc.page_content.split("\n")[:2]
-        preview = "\n".join(lines)
-        print(f"Document {i} {preview}....")
+    # for i, doc in enumerate(docs, 1):
+    #     lines = doc.page_content.split("\n")[:2]
+    #     preview = "\n".join(lines)
+    #     print(f"Document {i} {preview}....")
 
     # STEP 3: Create final prompt
     combined_input = f"""
