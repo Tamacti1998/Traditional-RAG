@@ -25,7 +25,7 @@ def generate_response(query):
     {context}
 
     Provide a detailed and clear answer using the information from the documents.
-    If the answer is not present in the documents, respond with "I don't know."
+    If the answer is not present in the documents, respond with "I couldn't find anything relevant in the loaded files."
     """
 
     messages = [
