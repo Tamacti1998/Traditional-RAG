@@ -34,8 +34,21 @@ def generate_response(query):
 
     return model.invoke(messages).content
 
-if __name__ == "__main__":
-    question = input("Ask a chemistry question: ").strip()
-    if question:
+def start_chat():
+    print("Welcome to ChatO-Chem! Type 'exit' to quit")
+
+    while True:
+        question = input("Ask a chemistry question: ").strip()
+       
+        
+        if question.lower() in {"exit", "quit"}:
+            print("Exiting chat. Goodbye!")
+            break
+
         print("-----Generated Response------")
         print(generate_response(question))
+
+
+if __name__ == "__main__":
+    start_chat()
+
