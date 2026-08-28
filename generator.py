@@ -9,7 +9,8 @@ load_dotenv()
 # Create an LLM model
 model = ChatGroq(
     model_name = "openai/gpt-oss-120b",
-    api_key = os.getenv("LLM_API_KEY")
+    api_key = os.getenv("LLM_API_KEY"),
+    temperature = 0.2
 )
 
 
