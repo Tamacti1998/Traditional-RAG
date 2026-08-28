@@ -47,7 +47,10 @@ def chat_with_ai(user_input):
 
 
     #STEP 2: Find relevant docs
-    retriever = db.as_retriever(search = {"N_Results": 3})
+    retriever = db.as_retriever(
+        search_type="similarity",
+        search_kwargs={"k": 5},
+    )
     docs = retriever.invoke(search_query)
 
     print(f"Found {len(docs)} relevant documents.")
@@ -95,7 +98,7 @@ def start_chat():
             print("Exiting chat. Goodbye!")
             break
 
-        chat_with_ai(query)
+        print(chat_with_ai(query))
 
 
 if __name__ == "__main__":
