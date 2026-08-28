@@ -1,4 +1,5 @@
 import os
+import shutil
 from langchain_community.document_loaders import TextLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -79,6 +80,10 @@ def embed_n_store(chunks, p_dir = "db/chroma_db"):
 
 def main():
     # Naive RAG STEPS
+
+    # Rebuild the local index so repeated ingestion runs do not create duplicates.
+    if os.path.exists("db/chroma_db"):
+        shutil.rmtree("db/chroma_db")
     
     # 1. Load Doc
     l_doc = load_doc(doc_path)
