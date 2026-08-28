@@ -98,7 +98,9 @@ def start_chat():
             print("Exiting chat. Goodbye!")
             break
 
-        print(chat_with_ai(query))
+
+        f_ans = chat_with_ai(query)
+        print(f_ans)
 
 
 if __name__ == "__main__":
