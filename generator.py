@@ -63,7 +63,7 @@ def generate_response(query):
     """
 
     messages = [
-        SystemMessage(content="You are a helpful assistant. Answer only from the provided documents."),
+        SystemMessage(content="You are a helpful assistant. Answer only from the provided documents. Cite the file names from the retrieved sources and do not invent details."),
         HumanMessage(content=combined_input),
     ]
 
