@@ -45,7 +45,7 @@ def generate_response(query):
         }
 
     
-    context = "\n".join(doc.page_content for doc in results)
+    context = "\n\n---\n\n".join(doc.page_content for doc in results)
     sources = e_sources(results)
     source_txt = ", ".join(sources) if sources else "No source files available"
 
