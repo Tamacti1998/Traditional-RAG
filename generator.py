@@ -33,6 +33,12 @@ def e_sources(results):
     return sources
 
 
+def _has_grounded_answer(answer_text):
+    """Return True only when the model answered from the documented context."""
+    fallback_text = "I couldn't find anything relevant in the loaded files."
+    return answer_text.strip() != fallback_text and bool(answer_text.strip())
+
+
 # Generate response based on the retrieved context and user query
 def generate_response(query):
     """Retrieve context and generate a grounded answer for a question."""
@@ -44,11 +50,9 @@ def generate_response(query):
             "sources": [],
         }
 
-    
     context = "\n\n---\n\n".join(doc.page_content for doc in results)
     sources = e_sources(results)
     source_txt = ", ".join(sources) if sources else "No source files available"
-
 
     combined_input = f"""
     Based on the following documents, answer the question: {query}
@@ -67,7 +71,13 @@ def generate_response(query):
         HumanMessage(content=combined_input),
     ]
 
-    ans =  model.invoke(messages).content.strip()
+    ans = model.invoke(messages).content.strip()
+
+    if not _has_grounded_answer(ans):
+        return {
+            "answer": ans,
+            "sources": [],
+        }
 
     return {
         "answer": ans,
