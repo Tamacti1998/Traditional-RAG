@@ -86,9 +86,11 @@ def start_chat():
             print("Exiting chat. Goodbye!")
             break
 
+        result = generate_response(question)
         print("-----Generated Response------")
-        print(generate_response(question))
-
+        print(result["answer"])
+        if result["sources"]:
+            print(f"Sources: {', '.join(result['sources'])}")
 
 if __name__ == "__main__":
     start_chat()
