@@ -13,19 +13,53 @@ model = ChatGroq(
     temperature = 0.2
 )
 
+def e_sources(results):
+    """Return source file names from the retrieved chunks"""
+    sources = []
+    seen = set()
+
+    for doc in results:
+        metadata = getattr(doc, "metadata", {}) or {}
+        source_path = metadata.get("source") or metadata.get("file_name")
+        if not source_path:
+            continue
+
+        file_name = os.path.basename(source_path)
+        if file_name and file_name not in seen:
+            seen.add(file_name)
+            sources.append(file_name)
+
+    return sources
+
+
+
 
 def generate_response(query):
     """Retrieve context and generate a grounded answer for a question."""
     results = retrieve(query)
+
+    if not results:
+        return {
+            "answer": "I couldn't find anything relevant in the loaded files.",
+            "sources": [],
+        }
+
+    
     context = "\n".join(doc.page_content for doc in results)
+    sources = e_sources(results)
+    source_txt = ", ".join(sources) if sources else "No source files available"
+
+
     combined_input = f"""
     Based on the following documents, answer the question: {query}
 
     Documents:
     {context}
 
-    Provide a detailed and clear answer using the information from the documents.
-    If the answer is not present in the documents, respond with "I couldn't find anything relevant in the loaded files."
+    Rules:
+        - Answer only using the documents above.
+        - If the answer is not present, respond with: "I couldn't find anything relevant in the loaded files."
+        - At the end of your response, add a separate line: "Sources: {source_txt}"
     """
 
     messages = [
@@ -33,7 +67,13 @@ def generate_response(query):
         HumanMessage(content=combined_input),
     ]
 
-    return model.invoke(messages).content
+    ans =  model.invoke(messages).content.strip()
+
+    return {
+        "answer": ans,
+        "sources": sources,
+    }
+
 
 def start_chat():
     print("Welcome to ChatO-Chem! Type 'exit' to quit")
