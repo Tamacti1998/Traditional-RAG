@@ -33,7 +33,6 @@ def e_sources(results):
 
 
 
-
 def generate_response(query):
     """Retrieve context and generate a grounded answer for a question."""
     results = retrieve(query)
