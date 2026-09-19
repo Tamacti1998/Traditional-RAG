@@ -24,7 +24,7 @@ def test_generate_response_hides_sources_for_unanswerable_question(monkeypatch):
 
     class FakeLLM:
         def invoke(self, messages):
-            return SimpleNamespace(content='I couldn\'t find anything relevant in the loaded files.')
+            return SimpleNamespace(content='I couldn\'t find anything relevant in the loaded files.\nSources: 01_reddit_why_undergrads_find_orgo_hard.txt')
 
     monkeypatch.setattr("generator.model", FakeLLM())
 

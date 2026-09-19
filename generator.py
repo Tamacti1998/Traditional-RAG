@@ -33,10 +33,21 @@ def e_sources(results):
     return sources
 
 
+def _strip_appended_sources(answer_text):
+    """Remove a trailing 'Sources:' footer that the model sometimes appends."""
+    cleaned = answer_text.strip()
+    if "\nSources:" in cleaned:
+        cleaned = cleaned.split("\nSources:", 1)[0].strip()
+    elif "Sources:" in cleaned and cleaned.lower().endswith("sources:"):
+        cleaned = cleaned.split("Sources:", 1)[0].strip()
+    return cleaned
+
+
 def _has_grounded_answer(answer_text):
     """Return True only when the model answered from the documented context."""
+    cleaned = _strip_appended_sources(answer_text)
     fallback_text = "I couldn't find anything relevant in the loaded files."
-    return answer_text.strip() != fallback_text and bool(answer_text.strip())
+    return cleaned != fallback_text and bool(cleaned)
 
 
 # Generate response based on the retrieved context and user query
@@ -72,15 +83,16 @@ def generate_response(query):
     ]
 
     ans = model.invoke(messages).content.strip()
+    cleaned_answer = _strip_appended_sources(ans)
 
-    if not _has_grounded_answer(ans):
+    if not _has_grounded_answer(cleaned_answer):
         return {
-            "answer": ans,
+            "answer": "I couldn't find anything relevant in the loaded files.",
             "sources": [],
         }
 
     return {
-        "answer": ans,
+        "answer": cleaned_answer,
         "sources": sources,
     }
 
