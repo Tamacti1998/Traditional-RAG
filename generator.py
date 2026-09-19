@@ -13,6 +13,7 @@ model = ChatGroq(
     temperature = 0.2
 )
 
+# This extract source fie name from the retrieved chunks
 def e_sources(results):
     """Return source file names from the retrieved chunks"""
     sources = []
@@ -32,7 +33,7 @@ def e_sources(results):
     return sources
 
 
-
+# Generate response based on the retrieved context and user query
 def generate_response(query):
     """Retrieve context and generate a grounded answer for a question."""
     results = retrieve(query)
@@ -73,7 +74,7 @@ def generate_response(query):
         "sources": sources,
     }
 
-
+# AI chat interface for user interaction
 def start_chat():
     print("Welcome to ChatO-Chem! Type 'exit' to quit")
 
